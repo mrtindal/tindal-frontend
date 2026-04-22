@@ -33,6 +33,8 @@
                 </ul>
             </nav>
 
+            <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+
             <div class="social-links" aria-label="Social links">
                 <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
                 <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
@@ -179,9 +181,19 @@
     <script>
         const menuToggle = document.getElementById('menuToggle');
         const mainNav = document.getElementById('mainNav');
+        const navBackdrop = document.getElementById('navBackdrop');
         const navLinks = mainNav.querySelectorAll('a');
         const socialLinks = document.querySelector('.social-links');
         const header = document.querySelector('.site-header');
+
+        function closeMobileMenu() {
+            mainNav.classList.remove('active');
+            menuToggle.classList.remove('active');
+            socialLinks.classList.remove('active');
+            navBackdrop.classList.remove('active');
+            menuToggle.setAttribute('aria-expanded', false);
+            socialLinks.style.top = 'auto';
+        }
 
         function updateSocialPosition() {
             if (mainNav.classList.contains('active')) {
@@ -197,19 +209,16 @@
             mainNav.classList.toggle('active');
             menuToggle.classList.toggle('active');
             socialLinks.classList.toggle('active');
+            navBackdrop.classList.toggle('active');
             menuToggle.setAttribute('aria-expanded', mainNav.classList.contains('active'));
             updateSocialPosition();
         });
 
+        navBackdrop.addEventListener('click', closeMobileMenu);
+
         // Close menu when a link is clicked
         navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mainNav.classList.remove('active');
-                menuToggle.classList.remove('active');
-                socialLinks.classList.remove('active');
-                menuToggle.setAttribute('aria-expanded', false);
-                socialLinks.style.top = 'auto';
-            });
+            link.addEventListener('click', closeMobileMenu);
         });
 
         // Update position on window resize
